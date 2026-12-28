@@ -1,0 +1,117 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 280" width="100%" height="280" role="img" aria-label="ANVESH — Royal Research Intelligence Workstation">
+  <defs>
+    <linearGradient id="bgGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#07101E"/>
+      <stop offset="50%" stop-color="#0F1E36"/>
+      <stop offset="100%" stop-color="#0A1526"/>
+    </linearGradient>
+    <linearGradient id="goldText" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#B58E24">
+        <animate attributeName="stop-color" values="#B58E24;#F3D98B;#B58E24" dur="5s" repeatCount="indefinite"/>
+      </stop>
+      <stop offset="50%" stop-color="#F5DF9A">
+        <animate attributeName="stop-color" values="#F5DF9A;#C9A227;#F5DF9A" dur="5s" repeatCount="indefinite"/>
+      </stop>
+      <stop offset="100%" stop-color="#B58E24">
+        <animate attributeName="stop-color" values="#B58E24;#F3D98B;#B58E24" dur="5s" repeatCount="indefinite"/>
+      </stop>
+    </linearGradient>
+    <linearGradient id="goldLine" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#C9A227" stop-opacity="0"/>
+      <stop offset="50%" stop-color="#E8CB6E" stop-opacity="0.95"/>
+      <stop offset="100%" stop-color="#C9A227" stop-opacity="0"/>
+    </linearGradient>
+    <radialGradient id="halo" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#C9A227" stop-opacity="0.18"/>
+      <stop offset="100%" stop-color="#C9A227" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+
+  <!-- Background -->
+  <rect width="1200" height="280" rx="14" fill="url(#bgGrad)"/>
+  <rect x="8" y="8" width="1184" height="264" rx="10" fill="none" stroke="#C9A227" stroke-opacity="0.28" stroke-width="1"/>
+  <rect x="14" y="14" width="1172" height="252" rx="7" fill="none" stroke="#C9A227" stroke-opacity="0.12" stroke-width="0.8"/>
+
+  <!-- Subtle Manuscript Grid -->
+  <g stroke="#C9A227" stroke-opacity="0.05" stroke-width="0.8">
+    <line x1="120" y1="14" x2="120" y2="266"/>
+    <line x1="240" y1="14" x2="240" y2="266"/>
+    <line x1="960" y1="14" x2="960" y2="266"/>
+    <line x1="1080" y1="14" x2="1080" y2="266"/>
+    <line x1="14" y1="70" x2="1186" y2="70"/>
+    <line x1="14" y1="210" x2="1186" y2="210"/>
+  </g>
+
+  <!-- Corner Royal Brackets -->
+  <g stroke="#D9B64E" stroke-width="1.6" fill="none" stroke-opacity="0.85">
+    <path d="M24 44 L24 24 L44 24"/>
+    <path d="M1176 44 L1176 24 L1156 24"/>
+    <path d="M24 236 L24 256 L44 256"/>
+    <path d="M1176 236 L1176 256 L1156 256"/>
+  </g>
+
+  <!-- Ambient Golden Halo -->
+  <ellipse cx="600" cy="140" rx="340" ry="110" fill="url(#halo)">
+    <animate attributeName="opacity" values="0.7;1;0.7" dur="6s" repeatCount="indefinite"/>
+  </ellipse>
+
+  <!-- Faint Rotating Astrolabe Rings (Left & Right) -->
+  <g transform="translate(155,140)" opacity="0.22">
+    <circle r="76" fill="none" stroke="#C9A227" stroke-width="0.9" stroke-dasharray="6 8">
+      <animateTransform attributeName="transform" type="rotate" from="0" to="360" dur="38s" repeatCount="indefinite"/>
+    </circle>
+    <circle r="54" fill="none" stroke="#E8CB6E" stroke-width="0.8" stroke-dasharray="2 10">
+      <animateTransform attributeName="transform" type="rotate" from="360" to="0" dur="26s" repeatCount="indefinite"/>
+    </circle>
+    <polygon points="0,-16 5,-5 16,0 5,5 0,16 -5,5 -16,0 -5,-5" fill="#C9A227" fill-opacity="0.55">
+      <animate attributeName="opacity" values="0.4;0.9;0.4" dur="4s" repeatCount="indefinite"/>
+    </polygon>
+  </g>
+
+  <g transform="translate(1045,140)" opacity="0.22">
+    <circle r="76" fill="none" stroke="#C9A227" stroke-width="0.9" stroke-dasharray="6 8">
+      <animateTransform attributeName="transform" type="rotate" from="360" to="0" dur="38s" repeatCount="indefinite"/>
+    </circle>
+    <circle r="54" fill="none" stroke="#E8CB6E" stroke-width="0.8" stroke-dasharray="2 10">
+      <animateTransform attributeName="transform" type="rotate" from="0" to="360" dur="26s" repeatCount="indefinite"/>
+    </circle>
+    <polygon points="0,-16 5,-5 16,0 5,5 0,16 -5,5 -16,0 -5,-5" fill="#C9A227" fill-opacity="0.55">
+      <animate attributeName="opacity" values="0.4;0.9;0.4" dur="4s" begin="2s" repeatCount="indefinite"/>
+    </polygon>
+  </g>
+
+  <!-- Crown / Compass Crest Above Title -->
+  <g transform="translate(600,56)">
+    <path d="M-24 10 L-16 -6 L-6 4 L0 -12 L6 4 L16 -6 L24 10 Z" fill="none" stroke="#E8CB6E" stroke-width="1.6" stroke-linejoin="round"/>
+    <circle cx="0" cy="-14" r="2.2" fill="#F5DF9A">
+      <animate attributeName="r" values="2;3;2" dur="3s" repeatCount="indefinite"/>
+    </circle>
+    <line x1="-26" y1="14" x2="26" y2="14" stroke="#C9A227" stroke-width="1.2" stroke-opacity="0.8"/>
+  </g>
+
+  <!-- Main Title -->
+  <text x="600" y="146" text-anchor="middle" font-family="Georgia, 'Times New Roman', serif" font-size="68" font-weight="700" letter-spacing="18" fill="url(#goldText)">ANVESH</text>
+
+  <!-- Animated Ornamental Line -->
+  <rect x="290" y="164" width="620" height="1.6" fill="url(#goldLine)"/>
+  <circle cx="600" cy="164.8" r="3.2" fill="#F5DF9A">
+    <animate attributeName="cx" values="420;780;420" dur="7s" repeatCount="indefinite"/>
+    <animate attributeName="opacity" values="0.2;1;0.2" dur="7s" repeatCount="indefinite"/>
+  </circle>
+
+  <!-- Subtitle -->
+  <text x="600" y="198" text-anchor="middle" font-family="'Segoe UI', Arial, sans-serif" font-size="14" font-weight="600" letter-spacing="4.8" fill="#E6EBF2">RESEARCH INTELLIGENCE WORKSPACE</text>
+
+  <!-- Tagline -->
+  <text x="600" y="228" text-anchor="middle" font-family="Georgia, serif" font-style="italic" font-size="13.5" fill="#B8C4D6" letter-spacing="0.8">
+    Local-First Deep Retrieval  ·  Multi-User Supabase Security  ·  Native PySide6 Workstation
+  </text>
+
+  <!-- Subtle Floating Stars -->
+  <g fill="#F5DF9A">
+    <circle cx="330" cy="74" r="1.5"><animate attributeName="opacity" values="0.15;0.9;0.15" dur="4.2s" repeatCount="indefinite"/></circle>
+    <circle cx="870" cy="78" r="1.4"><animate attributeName="opacity" values="0.8;0.15;0.8" dur="4.8s" repeatCount="indefinite"/></circle>
+    <circle cx="280" cy="204" r="1.3"><animate attributeName="opacity" values="0.2;0.85;0.2" dur="5.1s" repeatCount="indefinite"/></circle>
+    <circle cx="920" cy="198" r="1.5"><animate attributeName="opacity" values="0.7;0.1;0.7" dur="3.9s" repeatCount="indefinite"/></circle>
+  </g>
+</svg>

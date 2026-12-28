@@ -1,0 +1,39 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 132" width="100%" height="132" role="img" aria-label="Made by Debayudh Bhattacharya">
+  <defs>
+    <linearGradient id="fbg" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#07101E"/>
+      <stop offset="50%" stop-color="#0F1E36"/>
+      <stop offset="100%" stop-color="#07101E"/>
+    </linearGradient>
+    <linearGradient id="fGold" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#B58E24">
+        <animate attributeName="stop-color" values="#B58E24;#F5DF9A;#B58E24" dur="5s" repeatCount="indefinite"/>
+      </stop>
+      <stop offset="50%" stop-color="#F5DF9A">
+        <animate attributeName="stop-color" values="#F5DF9A;#C9A227;#F5DF9A" dur="5s" repeatCount="indefinite"/>
+      </stop>
+      <stop offset="100%" stop-color="#B58E24">
+        <animate attributeName="stop-color" values="#B58E24;#F5DF9A;#B58E24" dur="5s" repeatCount="indefinite"/>
+      </stop>
+    </linearGradient>
+  </defs>
+
+  <rect width="1200" height="132" rx="10" fill="url(#fbg)" stroke="#C9A227" stroke-opacity="0.4" stroke-width="1"/>
+  <rect x="8" y="8" width="1184" height="116" rx="6" fill="none" stroke="#C9A227" stroke-opacity="0.16" stroke-width="0.8"/>
+
+  <!-- Small Royal Crown -->
+  <g transform="translate(600,34)">
+    <path d="M-16 6 L-11 -5 L-4 2 L0 -8 L4 2 L11 -5 L16 6 Z" fill="none" stroke="#E8CB6E" stroke-width="1.3" stroke-linejoin="round"/>
+    <circle cx="0" cy="-10" r="1.6" fill="#F5DF9A">
+      <animate attributeName="opacity" values="0.5;1;0.5" dur="2.8s" repeatCount="indefinite"/>
+    </circle>
+  </g>
+
+  <text x="600" y="68" text-anchor="middle" font-family="'Segoe UI', Arial, sans-serif" font-size="11" font-weight="600" letter-spacing="4" fill="#B8C4D6">
+    MADE BY
+  </text>
+  <text x="600" y="99" text-anchor="middle" font-family="Georgia, 'Times New Roman', serif" font-size="25" font-weight="700" letter-spacing="4" fill="url(#fGold)">
+    DEBAYUDH BHATTACHARYA
+  </text>
+  <line x1="420" y1="112" x2="780" y2="112" stroke="#C9A227" stroke-opacity="0.45" stroke-width="1"/>
+</svg>
