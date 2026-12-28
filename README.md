@@ -18,9 +18,9 @@
 <br/>
 
 <p>
-  <em>A sovereign, local-first desktop research workstation engineered for serious scholars,<br/>
-  combining structure-aware PDF intelligence, hybrid FAISS + FTS5 deep retrieval, cross-encoder reranking,<br/>
-  and multi-user Supabase cloud security with strict Row Level Security.</em>
+  <em>A <strong>sovereign, local-first</strong> desktop research workstation engineered for <strong>serious scholars</strong>,<br/>
+  combining <strong>structure-aware PDF intelligence</strong>, <strong>hybrid FAISS + FTS5 deep retrieval</strong>, <strong>cross-encoder reranking</strong>,<br/>
+  and multi-user Supabase cloud security with <strong>strict Row Level Security</strong>.</em>
 </p>
 
 <br/>
@@ -42,13 +42,22 @@
 
 <a id="architecture"></a>
 
+<h2 align="center"><img src="https://readme-typing-svg.demolab.com?font=Cinzel&weight=700&size=28&duration=1200&repeat=false&color=C9A227&center=true&vCenter=true&width=760&height=52&lines=Architecture+%26+Workflow" alt="Architecture &amp; Workflow"/></h2>
+
 <div align="center">
   <img src="docs/assets/workflow_pipeline.svg" alt="ANVESH Scholarly Intelligence Pipeline" width="100%"/>
 </div>
 
-<br/>
+<h3 align="center">Core Principle: Local-First, Cloud-Enabled</h3>
 
-<p align="center"><img src="docs/readme/principles.svg" alt="Core principle: local-first, cloud-enabled" width="100%"/></p>
+<table align="center">
+<tr><th width="33%">Always Local</th><th width="34%">Cloud Enabled</th><th width="33%">Indexes Stay Home</th></tr>
+<tr>
+<td valign="top" align="center">Reading, extraction, chunking, embeddings, <strong>FAISS</strong> and <strong>SQLite FTS5</strong> always run locally and work <strong>100% offline</strong>.</td>
+<td valign="top" align="center"><strong>Supabase</strong> adds multi-user authentication, isolated account workspaces, <strong>Row Level Security (RLS)</strong>, private document storage, explicit sharing and reliable background synchronization.</td>
+<td valign="top" align="center">Dense embeddings and FAISS indexes are <strong>never</strong> uploaded to PostgreSQL. Each device builds its own index from verified downloaded documents.</td>
+</tr>
+</table>
 
 <br/>
 <img src="docs/assets/royal_divider.svg" alt="" width="100%"/>
@@ -56,28 +65,15 @@
 
 <a id="capabilities"></a>
 
-<p align="center"><img src="docs/readme/capabilities.svg" alt="ANVESH capabilities across five domains" width="100%"/></p>
+<h2 align="center"><img src="https://readme-typing-svg.demolab.com?font=Cinzel&weight=700&size=28&duration=1200&repeat=false&color=C9A227&center=true&vCenter=true&width=760&height=52&lines=Capabilities" alt="Capabilities"/></h2>
 
-<details>
-<summary><b>Full technical detail</b></summary>
-<br/>
-
-**Academic Desktop UI**<br/>
-White &amp; parchment surfaces, deep navy controls (<code>#0F1E36</code>), restrained academic gold accents (<code>#C9A227</code>), unified QSS design tokens, crisp SVG icon suite, reduced-motion accessibility toggle, animated <code>QSplitter</code> layouts, persistent panel sizes, and draggable multi-tab workspaces with context menus &amp; keyboard shortcuts (<kbd>Ctrl</kbd>+<kbd>W</kbd>, <kbd>Ctrl</kbd>+<kbd>Tab</kbd>).
-
-**Library &amp; Reader**<br/>
-Three-pane resizable Library (drag-and-drop papers directly onto Collections &amp; Research Corpora; external PDF/TXT/MD drop import) and three-pane Reader (Document Outline tree, text zoom/reset, copy selection, citation export, and gold-highlighted evidence navigation).
-
-**Phase 4: Deep Retrieval**<br/>
-Structure-aware chunking (550 target / 90 overlap tokens, sentence-boundary splitting, section/page/offset/version/bbox provenance), cached <code>all-MiniLM-L6-v2</code> embeddings (384d CPU/CUDA), atomic <code>FAISS IndexFlatIP + IndexIDMap2</code> persistence with sidecar metadata &amp; recovery, safe <code>SQLite FTS5</code> BM25 keyword search, offline <code>QueryAnalyzer</code> + <code>MultiQueryGenerator</code>, principled <strong>Reciprocal Rank Fusion (RRF, k=60)</strong>, local <code>cross-encoder/ms-marco-MiniLM-L-6-v2</code> reranking with heuristic fallback, and strict corpus/document scope isolation.
-
-**Phase 4.5: Identity &amp; Isolation**<br/>
-Supabase GoTrue email/password auth (registration, email verification, login, password reset, token refresh, offline preservation, logout revocation), <strong>Windows Credential Manager</strong> token storage via <code>keyring</code> (memory-only fail-safe; never plaintext), authoritative <code>AccountContext</code> with generation guards, physically isolated <code>data/profiles/&lt;USER_UUID&gt;/</code> workspaces, and explicit hash-verified legacy data migration.
-
-**Cloud Storage, Sync &amp; RLS**<br/>
-8 version-controlled SQL migrations under <code>supabase/migrations/</code> enforcing RLS on every <code>public.*</code> table, non-recursive <code>SECURITY DEFINER</code> sharing helpers, anti-ownership-hijack triggers, private <code>private-documents</code> storage bucket (<code>public = FALSE</code>, SHA-256 verified atomic transfers), idempotent <code>SyncQueue</code> with exponential backoff, conflict detection preserving remote revisions, and offline-first privacy toggles.
-
-</details>
+| Domain | Implemented Features |
+|:--|:--|
+| **Academic Desktop UI** | White &amp; parchment surfaces, deep navy controls (<code>#0F1E36</code>), restrained academic gold accents (<code>#C9A227</code>), unified QSS design tokens, crisp SVG icon suite, reduced-motion accessibility toggle, animated <code>QSplitter</code> layouts, persistent panel sizes, and <strong>draggable multi-tab workspaces</strong> with context menus &amp; keyboard shortcuts (<kbd>Ctrl</kbd>+<kbd>W</kbd>, <kbd>Ctrl</kbd>+<kbd>Tab</kbd>). |
+| **Library &amp; Reader** | <strong>Three-pane resizable Library</strong> (drag-and-drop papers directly onto Collections &amp; Research Corpora; external PDF/TXT/MD drop import) and <strong>three-pane Reader</strong> (Document Outline tree, text zoom/reset, copy selection, citation export, and gold-highlighted evidence navigation). |
+| **Phase 4: Deep Retrieval** | <strong>Structure-aware chunking</strong> (550 target / 90 overlap tokens, sentence-boundary splitting, section/page/offset/version/bbox provenance), cached <code>all-MiniLM-L6-v2</code> embeddings (384d CPU/CUDA), atomic <code>FAISS IndexFlatIP + IndexIDMap2</code> persistence with sidecar metadata &amp; recovery, safe <code>SQLite FTS5</code> BM25 keyword search, offline <code>QueryAnalyzer</code> + <code>MultiQueryGenerator</code>, principled <strong>Reciprocal Rank Fusion (RRF, k=60)</strong>, local <code>cross-encoder/ms-marco-MiniLM-L-6-v2</code> reranking with heuristic fallback, and strict corpus/document scope isolation. |
+| **Phase 4.5: Identity &amp; Isolation** | Supabase GoTrue email/password auth (registration, email verification, login, password reset, token refresh, offline preservation, logout revocation), <strong><strong>Windows Credential Manager</strong></strong> token storage via <code>keyring</code> (memory-only fail-safe; never plaintext), authoritative <code>AccountContext</code> with generation guards, <strong>physically isolated</strong> <code>data/profiles/&lt;USER_UUID&gt;/</code> workspaces, and explicit hash-verified legacy data migration. |
+| **Cloud Storage, Sync &amp; RLS** | 8 version-controlled SQL migrations under <code>supabase/migrations/</code> enforcing RLS on every <code>public.*</code> table, non-recursive <code>SECURITY DEFINER</code> sharing helpers, anti-ownership-hijack triggers, private <code>private-documents</code> storage bucket (<code>public = FALSE</code>, SHA-256 verified atomic transfers), idempotent <code>SyncQueue</code> with exponential backoff, <strong>conflict detection</strong> preserving remote revisions, and <strong>offline-first privacy toggles</strong>. |
 
 <br/>
 <img src="docs/assets/royal_divider.svg" alt="" width="100%"/>
@@ -85,11 +81,7 @@ Supabase GoTrue email/password auth (registration, email verification, login, pa
 
 <a id="benchmarks"></a>
 
-<p align="center"><img src="docs/readme/benchmarks.svg" alt="Retrieval benchmarks and test results" width="100%"/></p>
-
-<details>
-<summary><b>Test coverage and full metrics table</b></summary>
-<br/>
+<h2 align="center"><img src="https://readme-typing-svg.demolab.com?font=Cinzel&weight=700&size=28&duration=1200&repeat=false&color=C9A227&center=true&vCenter=true&width=760&height=52&lines=Verification+%26+Benchmarks" alt="Verification &amp; Benchmarks"/></h2>
 
 All figures below come directly from executed local test runs on <strong>Python 3.12.10 (CPU)</strong>.
 
@@ -121,17 +113,15 @@ All figures below come directly from executed local test runs on <strong>Python 
 
 </div>
 
-</details>
-
 <br/>
 <img src="docs/assets/royal_divider.svg" alt="" width="100%"/>
 <br/>
 
 <a id="quick-start"></a>
 
-<p align="center"><img src="docs/readme/terminal.svg" alt="PowerShell quick start" width="100%"/></p>
+<h2 align="center"><img src="https://readme-typing-svg.demolab.com?font=Cinzel&weight=700&size=28&duration=1200&repeat=false&color=C9A227&center=true&vCenter=true&width=760&height=52&lines=Quick+Start" alt="Quick Start"/></h2>
 
-<p align="center"><sub>Copy the commands from the block below.</sub></p>
+<p align="center"><strong>Windows / PowerShell</strong></p>
 
 ```powershell
 # 1. Install dependencies in virtual environment
@@ -189,11 +179,7 @@ SUPABASE_DOCUMENTS_BUCKET=private-documents
 
 <a id="structure"></a>
 
-<p align="center"><img src="docs/readme/structure.svg" alt="Repository structure" width="100%"/></p>
-
-<details>
-<summary><b>Copyable project tree</b></summary>
-<br/>
+<h2 align="center"><img src="https://readme-typing-svg.demolab.com?font=Cinzel&weight=700&size=28&duration=1200&repeat=false&color=C9A227&center=true&vCenter=true&width=760&height=52&lines=Repository+Structure" alt="Repository Structure"/></h2>
 
 ```text
 ├── anvesh/
@@ -225,15 +211,13 @@ SUPABASE_DOCUMENTS_BUCKET=private-documents
 └── tests/                           # Unit, integration, isolation, sync, UI & eval suites
 ```
 
-</details>
-
 <br/>
 <img src="docs/assets/royal_divider.svg" alt="" width="100%"/>
 <br/>
 
 <a id="status"></a>
 
-<h2 align="center">Current Status</h2>
+<h2 align="center"><img src="https://readme-typing-svg.demolab.com?font=Cinzel&weight=700&size=28&duration=1200&repeat=false&color=C9A227&center=true&vCenter=true&width=760&height=52&lines=Current+Status" alt="Current Status"/></h2>
 
 - [x] **Completed and verified locally:** UI/UX refinement, Phase 4 Deep Retrieval Infrastructure, Phase 4.5 Auth/Keyring/Isolation/Migrations/Cloud Sync code, and all 49 local automated tests.
 - [ ] **Pending live deployment:** Applying the 8 SQL migrations in `supabase/migrations/` to your Supabase project and running live two-user remote RLS & Storage verification.
