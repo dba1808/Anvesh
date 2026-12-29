@@ -1,0 +1,160 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 420" width="1200" height="420" role="img" aria-label="DRISHTI — Precision Optical Aperture 3D Emblem">
+  <defs>
+    <!-- Deep obsidian studio backdrop -->
+    <radialGradient id="studioBg" cx="50%" cy="46%" r="68%">
+      <stop offset="0%" stop-color="#13223B"/>
+      <stop offset="42%" stop-color="#0A1324"/>
+      <stop offset="100%" stop-color="#040811"/>
+    </radialGradient>
+
+    <!-- Soft upper-left volumetric museum spotlight -->
+    <radialGradient id="keyLight" cx="30%" cy="22%" r="58%">
+      <stop offset="0%" stop-color="#D9BC6A" stop-opacity="0.16"/>
+      <stop offset="45%" stop-color="#3B5B8C" stop-opacity="0.06"/>
+      <stop offset="100%" stop-color="#040811" stop-opacity="0"/>
+    </radialGradient>
+
+    <!-- Lower floor reflection pool -->
+    <radialGradient id="floorGlow" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#C9A227" stop-opacity="0.22"/>
+      <stop offset="45%" stop-color="#1A2E4D" stop-opacity="0.14"/>
+      <stop offset="100%" stop-color="#040811" stop-opacity="0"/>
+    </radialGradient>
+
+    <!-- Brushed antique champagne gold bevel -->
+    <linearGradient id="goldBevel" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#F6E3A6"/>
+      <stop offset="22%" stop-color="#CFA935"/>
+      <stop offset="48%" stop-color="#8A691B"/>
+      <stop offset="72%" stop-color="#DFC060"/>
+      <stop offset="100%" stop-color="#6A4F10"/>
+    </linearGradient>
+
+    <!-- Anodized obsidian metal face -->
+    <linearGradient id="obsidianFace" x1="15%" y1="0%" x2="85%" y2="100%">
+      <stop offset="0%" stop-color="#223554"/>
+      <stop offset="35%" stop-color="#0E192D"/>
+      <stop offset="75%" stop-color="#080F1C"/>
+      <stop offset="100%" stop-color="#162640"/>
+    </linearGradient>
+
+    <!-- Frosted smoked glass inner lens -->
+    <radialGradient id="smokedGlass" cx="38%" cy="32%" r="65%">
+      <stop offset="0%" stop-color="#4A6B9C" stop-opacity="0.38"/>
+      <stop offset="45%" stop-color="#0E1C33" stop-opacity="0.82"/>
+      <stop offset="100%" stop-color="#050A14" stop-opacity="0.96"/>
+    </radialGradient>
+
+    <!-- Sculpted 3D golden iris sphere -->
+    <radialGradient id="goldSphere" cx="34%" cy="30%" r="68%">
+      <stop offset="0%" stop-color="#FFF4CC"/>
+      <stop offset="18%" stop-color="#E7C866"/>
+      <stop offset="48%" stop-color="#B88E1E"/>
+      <stop offset="78%" stop-color="#5E450D"/>
+      <stop offset="100%" stop-color="#2A1D04"/>
+    </radialGradient>
+
+    <!-- Soft glass specular highlight -->
+    <linearGradient id="glassGlint" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#FFFFFF" stop-opacity="0.28"/>
+      <stop offset="45%" stop-color="#FFFFFF" stop-opacity="0.04"/>
+      <stop offset="100%" stop-color="#FFFFFF" stop-opacity="0"/>
+    </linearGradient>
+
+    <!-- Hairline horizon -->
+    <linearGradient id="horizon" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#C9A227" stop-opacity="0"/>
+      <stop offset="50%" stop-color="#C9A227" stop-opacity="0.28"/>
+      <stop offset="100%" stop-color="#C9A227" stop-opacity="0"/>
+    </linearGradient>
+
+    <!-- Ambient depth shadow -->
+    <filter id="deepShadow" x="-30%" y="-30%" width="160%" height="180%">
+      <feDropShadow dx="0" dy="26" stdDeviation="20" flood-color="#000000" flood-opacity="0.78"/>
+    </filter>
+    <filter id="irisGlow" x="-60%" y="-60%" width="220%" height="220%">
+      <feGaussianBlur stdDeviation="12" result="g"/>
+      <feMerge>
+        <feMergeNode in="g"/>
+        <feMergeNode in="SourceGraphic"/>
+      </feMerge>
+    </filter>
+    <filter id="softBlur">
+      <feGaussianBlur stdDeviation="1.4"/>
+    </filter>
+    <!-- Precision aperture clip so smoked lens sits flush inside the obsidian frame -->
+    <clipPath id="apertureClip">
+      <path d="M-178 0 C-102 -98, 102 -98, 178 0 C102 98, -102 98, -178 0 Z"/>
+    </clipPath>
+  </defs>
+
+  <!-- Studio Canvas -->
+  <rect width="1200" height="420" rx="14" fill="url(#studioBg)"/>
+  <rect width="1200" height="420" rx="14" fill="url(#keyLight)"/>
+  <rect x="1" y="1" width="1198" height="418" rx="13" fill="none" stroke="#C9A227" stroke-opacity="0.2" stroke-width="1"/>
+
+  <!-- Subtle architectural horizon plane -->
+  <rect x="60" y="335.5" width="1080" height="1" fill="url(#horizon)"/>
+  <ellipse cx="600" cy="348" rx="280" ry="30" fill="url(#floorGlow)"/>
+
+  <!-- Fine depth rings (ultra-minimal, barely visible architectural precision) -->
+  <ellipse cx="600" cy="196" rx="340" ry="126" fill="none" stroke="#9EB5D6" stroke-opacity="0.06" stroke-width="1"/>
+  <ellipse cx="600" cy="196" rx="430" ry="158" fill="none" stroke="#C9A227" stroke-opacity="0.05" stroke-width="1"/>
+
+  <!-- Main Sculpted 3D Optical Aperture Monument -->
+  <g transform="translate(600, 194)" filter="url(#deepShadow)">
+    <!-- Subtle floating motion -->
+    <animateTransform attributeName="transform" type="translate" values="600 194; 600 186; 600 194" dur="6s" repeatCount="indefinite" additive="replace"/>
+
+    <!-- Back beveled plinth (3D extrusion thickness) -->
+    <path d="M-212 12 C-122 -118, 122 -118, 212 12 C122 142, -122 142, -212 12 Z" fill="#050A14" stroke="#5A4412" stroke-width="1.5"/>
+
+    <!-- Outer brushed-gold chamfered frame -->
+    <path d="M-206 0 C-118 -124, 118 -124, 206 0 C118 124, -118 124, -206 0 Z" fill="url(#goldBevel)"/>
+
+    <!-- Machined anodized obsidian bezel -->
+    <path d="M-196 0 C-112 -114, 112 -114, 196 0 C112 114, -112 114, -196 0 Z" fill="url(#obsidianFace)" stroke="#0A111F" stroke-width="1.2"/>
+
+    <!-- Fine inner chamfered gold hairline -->
+    <path d="M-178 0 C-102 -98, 102 -98, 178 0 C102 98, -102 98, -178 0 Z" fill="none" stroke="url(#goldBevel)" stroke-opacity="0.55" stroke-width="1.2"/>
+
+    <!-- Smoked glass aperture well clipped flush inside obsidian bezel -->
+    <g clip-path="url(#apertureClip)">
+      <path d="M-182 0 C-104 -102, 104 -102, 182 0 C104 102, -104 102, -182 0 Z" fill="url(#smokedGlass)"/>
+      <!-- Glass specular crescent on smoked lens -->
+      <path d="M-98 -32 C-42 -84, 42 -84, 96 -28 C34 -44, -34 -42, -98 -32 Z" fill="url(#glassGlint)"/>
+      <!-- Inner precision lens rings -->
+      <ellipse cx="0" cy="0" rx="92" ry="74" fill="none" stroke="#C9A227" stroke-opacity="0.24" stroke-width="1"/>
+      <circle cx="0" cy="0" r="56" fill="none" stroke="url(#goldBevel)" stroke-width="1.3" stroke-opacity="0.55"/>
+    </g>
+
+    <!-- Sculpted 3D inner diamond bezel -->
+    <polygon points="0,-64 54,0 0,64 -54,0" fill="#070E1A" fill-opacity="0.45" stroke="url(#goldBevel)" stroke-width="3" stroke-linejoin="round"/>
+    <polygon points="0,-55 46,0 0,55 -46,0" fill="none" stroke="#F6E3A6" stroke-opacity="0.3" stroke-width="0.9"/>
+
+    <!-- Sculpted 3D Champagne-Gold Iris Sphere -->
+    <circle cx="0" cy="0" r="30" fill="#C9A227" fill-opacity="0.2" filter="url(#irisGlow)"/>
+    <circle cx="0" cy="0" r="27" fill="url(#goldSphere)"/>
+    <!-- Crisp specular rim dot on sphere -->
+    <ellipse cx="-9" cy="-9.5" rx="7.5" ry="4.5" transform="rotate(-32 -9 -9.5)" fill="#FFF9E6" fill-opacity="0.62" filter="url(#softBlur)"/>
+    <!-- Obsidian pinhole core -->
+    <circle cx="0" cy="0" r="8.2" fill="#060C18" stroke="#F1D98A" stroke-opacity="0.65" stroke-width="1"/>
+    <circle cx="-2.4" cy="-2.4" r="1.8" fill="#E8F1FF" fill-opacity="0.55"/>
+  </g>
+
+  <!-- Minimal floating micro light dust (very restrained) -->
+  <g fill="#F1D98A">
+    <circle cx="290" cy="128" r="1.2" opacity="0.35">
+      <animate attributeName="opacity" values="0.15;0.55;0.15" dur="5s" repeatCount="indefinite"/>
+    </circle>
+    <circle cx="912" cy="146" r="1.1" opacity="0.28">
+      <animate attributeName="opacity" values="0.1;0.45;0.1" dur="6.2s" repeatCount="indefinite"/>
+    </circle>
+    <circle cx="848" cy="284" r="1.3" opacity="0.22">
+      <animate attributeName="opacity" values="0.1;0.4;0.1" dur="5.8s" repeatCount="indefinite"/>
+    </circle>
+    <circle cx="348" cy="272" r="1" opacity="0.24">
+      <animate attributeName="opacity" values="0.12;0.42;0.12" dur="6.8s" repeatCount="indefinite"/>
+    </circle>
+  </g>
+</svg>
