@@ -339,7 +339,7 @@ class SearchPage(WorkspaceTab):
         self._inspected_data: Optional[Dict[str, Any]] = None
         self._saved_filter_width = 250
         self._saved_preview_width = 300
-        self._qsettings = QSettings("ANVESH", "ANVESH")
+        self._qsettings = QSettings("DRISHTI", "DRISHTI")
         self._build_ui()
 
     def _save_splitter_state(self) -> None:

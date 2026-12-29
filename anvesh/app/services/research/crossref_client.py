@@ -51,7 +51,7 @@ class CrossrefClient:
     def _headers(self) -> dict[str, str]:
         headers = {"Accept": "application/json"}
         if self.mailto:
-            headers["User-Agent"] = f"ANVESH-Research/0.3 (mailto:{self.mailto})"
+            headers["User-Agent"] = f"DRISHTI-Research/0.5 (mailto:{self.mailto})"
         return headers
 
     def _throttle(self) -> None:

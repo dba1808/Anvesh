@@ -66,7 +66,7 @@ class ReaderPage(WorkspaceTab):
         self._font_pt: float = self._DEFAULT_FONT_PT
         self._saved_outline_width: int = 230
         self._saved_context_width: int = 270
-        self._qsettings = QSettings("ANVESH", "ANVESH")
+        self._qsettings = QSettings("DRISHTI", "DRISHTI")
         self._load_preferences()
         self._build()
         self.refresh()

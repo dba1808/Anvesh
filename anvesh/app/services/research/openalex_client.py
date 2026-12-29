@@ -55,7 +55,7 @@ class OpenAlexClient:
     def _headers(self) -> dict[str, str]:
         headers = {"Accept": "application/json"}
         if self.email:
-            headers["User-Agent"] = f"ANVESH-Research/0.3 (mailto:{self.email})"
+            headers["User-Agent"] = f"DRISHTI-Research/0.5 (mailto:{self.email})"
         return headers
 
     def _throttle(self) -> None:

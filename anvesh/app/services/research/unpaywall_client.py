@@ -42,7 +42,7 @@ class UnpaywallClient:
     """
 
     def __init__(self, email: str = ""):
-        self.email = email.strip() or "research@anvesh.local"
+        self.email = email.strip() or "research@drishti.local"
         self._last_request_time = 0.0
         self._min_interval = 0.5  # ~2 req/s to be polite
 

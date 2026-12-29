@@ -31,7 +31,7 @@ class OpenRouterClient:
                         f"{self.base_url}/chat/completions",
                         headers={
                             "Authorization": f"Bearer {self.api_key}",
-                            "HTTP-Referer": "https://github.com/anvesh-research",
+                            "HTTP-Referer": "https://github.com/dba1808/Anvesh",
                         },
                         json={
                             "model": current_model,
@@ -65,7 +65,7 @@ class OpenRouterClient:
                         f"{self.base_url}/chat/completions",
                         headers={
                             "Authorization": f"Bearer {self.api_key}",
-                            "HTTP-Referer": "https://github.com/anvesh-research",
+                            "HTTP-Referer": "https://github.com/dba1808/Anvesh",
                         },
                         json={
                             "model": current_model,

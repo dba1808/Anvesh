@@ -30,19 +30,19 @@ def main() -> int:
         configure_logging(settings.logs_dir)
     except Exception as exc:
         # Last resort: write to stderr and show a basic message
-        print(f"ANVESH startup failed during configuration: {exc}", file=sys.stderr)
+        print(f"DRISHTI startup failed during configuration: {exc}", file=sys.stderr)
         traceback.print_exc()
         # Try to show a Qt dialog even without full init
         try:
             from PySide6.QtWidgets import QApplication, QMessageBox
             app = QApplication.instance() or QApplication(sys.argv)
-            QMessageBox.critical(None, "ANVESH — Startup Error",
+            QMessageBox.critical(None, "DRISHTI — Startup Error",
                                  f"Failed to load application configuration.\n\n{exc}")
         except Exception:
             pass
         return 1
 
-    logger.info("ANVESH starting")
+    logger.info("DRISHTI starting")
 
     # Phase 2: Initialize database
     try:
@@ -54,7 +54,7 @@ def main() -> int:
         try:
             from PySide6.QtWidgets import QApplication, QMessageBox
             app = QApplication.instance() or QApplication(sys.argv)
-            QMessageBox.critical(None, "ANVESH — Database Error",
+            QMessageBox.critical(None, "DRISHTI — Database Error",
                                  f"Failed to initialize the database.\n\n{exc}")
         except Exception:
             pass
@@ -64,8 +64,10 @@ def main() -> int:
     try:
         from PySide6.QtWidgets import QApplication
         app = QApplication.instance() or QApplication(sys.argv)
-        app.setApplicationName("ANVESH")
-        app.setOrganizationName("ANVESH")
+        app.setApplicationName("DRISHTI")
+        app.setOrganizationName("DRISHTI")
+        from anvesh.app.ui.styles.brand import get_logo_icon
+        app.setWindowIcon(get_logo_icon(64))
     except Exception as exc:
         logger.exception("Qt application initialization failed")
         return 1
@@ -78,11 +80,11 @@ def main() -> int:
         from anvesh.app.ui.main_window import MainWindow
         window = MainWindow(settings)
         window.show()
-        logger.info("ANVESH main window displayed")
+        logger.info("DRISHTI main window displayed")
     except Exception as exc:
         logger.exception("Failed to create main window")
         from PySide6.QtWidgets import QMessageBox
-        QMessageBox.critical(None, "ANVESH — Startup Error",
+        QMessageBox.critical(None, "DRISHTI — Startup Error",
                              f"Failed to create the application window.\n\n"
                              f"Technical details have been recorded in the application log.\n\n"
                              f"Log location: {settings.logs_dir / 'anvesh.log'}")

@@ -65,8 +65,10 @@ def test_main_window_account_switching_and_sign_out_isolate_ui_and_db(qapp, test
     # Settings page reflects active account
     win._open_settings()
     settings_tab: SettingsPage = win.workspace_manager.get_workspace("settings_tab")
-    assert "bob@example.edu" in settings_tab.acct_info_label.text()
-    assert settings_tab.sign_out_btn.isEnabled() is True
+    settings_tab.navigate_to_section("account")
+    acct_sec = settings_tab._sections["account"]
+    assert "bob@example.edu" in acct_sec.email_lbl.text()
+    assert acct_sec.signout_btn.isEnabled() is True
 
     # Sign out clears identity & returns to base local workspace
     win._sign_out()

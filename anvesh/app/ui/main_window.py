@@ -41,8 +41,20 @@ from anvesh.app.ui.pages.reader_page import ReaderPage
 from anvesh.app.ui.pages.research_gap_page import ResearchGapPage
 from anvesh.app.ui.pages.search_page import SearchPage
 from anvesh.app.ui.pages.settings_page import SettingsPage
+from anvesh.app.ui.settings.settings_repository import SettingsRepository
+from anvesh.app.ui.styles.brand import (
+    APP_AUTHOR,
+    APP_BUILD_LABEL,
+    APP_NAME,
+    APP_REPO_URL,
+    APP_SUBTITLE,
+    APP_TAGLINE,
+    APP_VERSION,
+    get_logo_icon,
+    get_logo_pixmap,
+)
 from anvesh.app.ui.styles.icons import get_icon
-from anvesh.app.ui.styles.theme import APP_STYLESHEET, COLORS
+from anvesh.app.ui.styles.theme import COLORS, apply_theme
 from anvesh.app.ui.workspace.workspace_manager import WorkspaceManager
 
 logger = logging.getLogger(__name__)
@@ -112,15 +124,17 @@ class MainWindow(QMainWindow):
         self.account_db_manager = AccountDatabaseManager(settings)
         self._rebuild_worker: Optional[RebuildIndexWorker] = None
         self._sync_worker: Optional[SyncWorker] = None
-        self.setWindowTitle("ANVESH — Research Intelligence Workspace")
+        self.settings_repo = SettingsRepository()
+        self.setWindowTitle(f"{APP_NAME} — Research Intelligence Workspace")
+        self.setWindowIcon(get_logo_icon(64))
         self.resize(1280, 820)
         self.setMinimumSize(900, 600)
-        self.setStyleSheet(APP_STYLESHEET)
 
         self._build_actions()
         self._build_menu()
         self._build_ui()
         self._build_shortcuts()
+        self._apply_saved_theme()
 
         self.statusBar().showMessage(f"Workspace: {self.settings.workspace_dir}")
         self._update_account_button()
@@ -184,7 +198,7 @@ class MainWindow(QMainWindow):
         tools_menu.addAction(self.logs_action)
 
         help_menu = self.menuBar().addMenu("Help")
-        about_action = QAction("About ANVESH", self)
+        about_action = QAction(f"About {APP_NAME}", self)
         about_action.triggered.connect(self.about)
         help_menu.addAction(about_action)
 
@@ -204,16 +218,14 @@ class MainWindow(QMainWindow):
 
         brand_layout = QHBoxLayout()
         brand_layout.setSpacing(8)
-        brand_mark = QLabel()
-        brand_mark.setFixedSize(8, 18)
-        brand_mark.setStyleSheet(f"background: {COLORS['gold']}; border-radius: 2px;")
-        brand_layout.addWidget(brand_mark)
+        self.brand_logo_lbl = QLabel()
+        self.brand_logo_lbl.setFixedSize(26, 26)
+        self.brand_logo_lbl.setPixmap(get_logo_pixmap(26, variant="badge"))
+        brand_layout.addWidget(self.brand_logo_lbl)
 
-        brand = QLabel("ANVESH")
-        brand.setStyleSheet(
-            f"font-size: 12pt; font-weight: 800; color: {COLORS['navy']}; letter-spacing: 2px;"
-        )
-        brand_layout.addWidget(brand)
+        self.brand_label = QLabel(APP_NAME)
+        self.brand_label.setObjectName("BrandWordmark")
+        brand_layout.addWidget(self.brand_label)
         top_layout.addLayout(brand_layout)
 
         top_layout.addStretch()
@@ -224,33 +236,30 @@ class MainWindow(QMainWindow):
         self.global_search.returnPressed.connect(self._global_search)
         top_layout.addWidget(self.global_search, 1)
 
-        gap_btn = QPushButton("Research Workspace")
-        gap_btn.setObjectName("TopBarActionPrimary")
-        gap_btn.setIcon(get_icon("workspace", "#FFFFFF", 14))
-        gap_btn.setToolTip("Open Bibliography & Research Workspace")
-        gap_btn.clicked.connect(self._open_research_gap)
-        top_layout.addWidget(gap_btn)
+        self.gap_btn = QPushButton("Research Workspace")
+        self.gap_btn.setObjectName("TopBarActionPrimary")
+        self.gap_btn.setToolTip("Open Bibliography & Research Workspace")
+        self.gap_btn.clicked.connect(self._open_research_gap)
+        top_layout.addWidget(self.gap_btn)
 
-        import_btn = QPushButton("Import")
-        import_btn.setObjectName("TopBarActionSecondary")
-        import_btn.setIcon(get_icon("import", COLORS["navy"], 14))
-        import_btn.setToolTip("Import PDF or research documents")
-        import_btn.clicked.connect(self._open_import)
-        top_layout.addWidget(import_btn)
+        self.import_btn = QPushButton("Import")
+        self.import_btn.setObjectName("TopBarActionSecondary")
+        self.import_btn.setToolTip("Import PDF or research documents")
+        self.import_btn.clicked.connect(self._open_import)
+        top_layout.addWidget(self.import_btn)
 
         self.account_btn = QPushButton("Sign In")
         self.account_btn.setObjectName("TopBarActionSecondary")
-        self.account_btn.setToolTip("Manage ANVESH account and cloud synchronization")
+        self.account_btn.setToolTip(f"Manage {APP_NAME} account and cloud synchronization")
         self.account_btn.clicked.connect(self._on_account_btn_clicked)
         top_layout.addWidget(self.account_btn)
 
-        settings_btn = QPushButton()
-        settings_btn.setObjectName("TopBarActionIcon")
-        settings_btn.setIcon(get_icon("settings", COLORS["text_secondary"], 16))
-        settings_btn.setToolTip("Preferences (Ctrl+,)")
-        settings_btn.setFixedSize(32, 32)
-        settings_btn.clicked.connect(self._open_settings)
-        top_layout.addWidget(settings_btn)
+        self.settings_btn = QPushButton()
+        self.settings_btn.setObjectName("TopBarActionIcon")
+        self.settings_btn.setToolTip("Preferences (Ctrl+,)")
+        self.settings_btn.setFixedSize(32, 32)
+        self.settings_btn.clicked.connect(self._open_settings)
+        top_layout.addWidget(self.settings_btn)
 
         root.addWidget(top_bar)
 
@@ -368,6 +377,46 @@ class MainWindow(QMainWindow):
             settings=self.settings,
         )
 
+    def _apply_saved_theme(self) -> None:
+        theme_mode = str(self.settings_repo.get("appearance/theme") or "light").lower()
+        font_family = str(self.settings_repo.get("appearance/font_family") or "Segoe UI")
+        font_size = float(self.settings_repo.get("appearance/font_size_pt") or 9.5)
+        density = str(self.settings_repo.get("appearance/density") or "comfortable").lower()
+        gold_intensity = str(self.settings_repo.get("appearance/gold_intensity") or "standard").lower()
+
+        apply_theme(
+            self,
+            theme_mode=theme_mode,
+            font_family=font_family,
+            font_size_pt=font_size,
+            density=density,
+            gold_intensity=gold_intensity,
+        )
+        # Keep top bar wordmark & icons synchronized with the active palette
+        if hasattr(self, "brand_label"):
+            self.brand_label.setStyleSheet(
+                f"font-size: 12pt; font-weight: 800; color: {COLORS['navy']}; letter-spacing: 2.5px;"
+            )
+        if hasattr(self, "brand_logo_lbl"):
+            self.brand_logo_lbl.setPixmap(get_logo_pixmap(26, variant="badge"))
+        if hasattr(self, "gap_btn"):
+            self.gap_btn.setIcon(get_icon("workspace", COLORS["text_on_navy"], 14))
+        if hasattr(self, "import_btn"):
+            self.import_btn.setIcon(get_icon("import", COLORS["navy"], 14))
+        if hasattr(self, "settings_btn"):
+            self.settings_btn.setIcon(get_icon("settings", COLORS["text_secondary"], 16))
+        if hasattr(self, "workspace_manager") and hasattr(self.workspace_manager.tab_bar, "refresh_theme"):
+            self.workspace_manager.tab_bar.refresh_theme()
+        if hasattr(self, "workspace_manager"):
+            st = self.workspace_manager.get_workspace("settings_tab")
+            if st and hasattr(st, "refresh_theme"):
+                st.refresh_theme()
+
+        # Apply reduced motion preference
+        from anvesh.app.ui.animations.animation_manager import AnimationManager
+        reduced = bool(self.settings_repo.get("appearance/reduced_motion"))
+        AnimationManager.instance().set_reduced_motion(reduced, persist=False)
+
     def _open_settings(self) -> None:
         tab_id = self.workspace_manager.open_workspace(
             SettingsPage,
@@ -377,6 +426,7 @@ class MainWindow(QMainWindow):
             settings=self.settings,
             open_data_callback=self.open_data_folder,
             account_context=self.account_context,
+            settings_repo=self.settings_repo,
         )
         page = self.workspace_manager.get_workspace(tab_id)
         if page and not getattr(page, "_signals_connected", False):
@@ -385,6 +435,7 @@ class MainWindow(QMainWindow):
             page.sign_out_requested.connect(self._sign_out)
             page.sync_now_requested.connect(self._sync_now)
             page.migrate_legacy_requested.connect(self._migrate_legacy_data)
+            page.theme_changed.connect(self._apply_saved_theme)
             page._signals_connected = True
 
     # ── Account, Isolation & Sync Controls ──
@@ -618,9 +669,12 @@ class MainWindow(QMainWindow):
     def about(self) -> None:
         QMessageBox.about(
             self,
-            "About ANVESH",
-            "ANVESH — Research Intelligence Workspace\n\n"
-            "Native PySide6 desktop research application with\n"
-            "Phase 4 Deep Retrieval Infrastructure.\n\n"
-            "Version 0.4.0",
+            f"About {APP_NAME}",
+            f"{APP_NAME} — {APP_SUBTITLE}\n"
+            f"{APP_TAGLINE}\n\n"
+            "Native PySide6 desktop research workspace with local-first\n"
+            "Phase 4 Deep Retrieval Infrastructure & Supabase cloud sync.\n\n"
+            f"Version {APP_VERSION} ({APP_BUILD_LABEL})\n"
+            f"Created by {APP_AUTHOR}\n"
+            f"Repository: {APP_REPO_URL}",
         )

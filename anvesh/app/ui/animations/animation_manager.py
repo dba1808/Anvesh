@@ -28,12 +28,18 @@ class AnimationManager(QObject):
 
     def __init__(self) -> None:
         super().__init__()
-        env_val = os.environ.get("ANVESH_REDUCED_MOTION")
+        env_val = os.environ.get("DRISHTI_REDUCED_MOTION")
+        if env_val is None:
+            env_val = os.environ.get("ANVESH_REDUCED_MOTION")
         if env_val is not None:
             self.reduced_motion = env_val == "1"
         else:
-            qs = QSettings("ANVESH", "ANVESH")
-            self.reduced_motion = bool(qs.value("ui/reduced_motion", False, type=bool))
+            qs = QSettings("DRISHTI", "DRISHTI")
+            if qs.contains("ui/reduced_motion"):
+                self.reduced_motion = bool(qs.value("ui/reduced_motion", False, type=bool))
+            else:
+                legacy_qs = QSettings("ANVESH", "ANVESH")
+                self.reduced_motion = bool(legacy_qs.value("ui/reduced_motion", False, type=bool))
 
     @classmethod
     def instance(cls) -> "AnimationManager":
@@ -48,7 +54,7 @@ class AnimationManager(QObject):
         self.reduced_motion = enabled
         if persist:
             try:
-                qs = QSettings("ANVESH", "ANVESH")
+                qs = QSettings("DRISHTI", "DRISHTI")
                 qs.setValue("ui/reduced_motion", enabled)
             except Exception:
                 pass

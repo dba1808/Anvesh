@@ -68,7 +68,7 @@ class ResearchService:
             inst_token=settings.scopus_inst_token,
         )
         self.unpaywall = UnpaywallClient(
-            email=settings.openalex_email or settings.crossref_mailto or "research@anvesh.local"
+            email=settings.openalex_email or settings.crossref_mailto or "research@drishti.local"
         )
 
         openrouter_client = None

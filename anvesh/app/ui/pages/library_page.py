@@ -172,7 +172,7 @@ class LibraryPage(WorkspaceTab):
         self._selected_collection_id: int | None = None
         self._selected_corpus_id: str | None = None
         self._selected_doc_id: str | None = None
-        self._qsettings = QSettings("ANVESH", "ANVESH")
+        self._qsettings = QSettings("DRISHTI", "DRISHTI")
         self._saved_split_sizes = [200, 620, 380]
         self._build()
         self.refresh()

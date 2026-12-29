@@ -1,5 +1,5 @@
 """
-Reusable shared UI components for ANVESH desktop pages.
+Reusable shared UI components for DRISHTI desktop pages.
 Provides consistent alignment, hierarchy, empty states, loading states, and status pills.
 """
 from __future__ import annotations

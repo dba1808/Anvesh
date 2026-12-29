@@ -467,6 +467,22 @@ class AnimatedTabBar(QWidget):
         self._indicator_anim.setEasingCurve(QEasingCurve.OutCubic)
         self._indicator_anim.start()
 
+    def refresh_theme(self) -> None:
+        self.setStyleSheet(
+            f"""
+            QWidget#AnimatedTabBar {{
+                background: {COLORS['bg_subtle']};
+                border-bottom: 1px solid {COLORS['border']};
+            }}
+            """
+        )
+        self.scroll_left_btn.setIcon(get_icon("chevron_left", COLORS["text_secondary"], size=14))
+        self.scroll_right_btn.setIcon(get_icon("chevron_right", COLORS["text_secondary"], size=14))
+        if hasattr(self, "indicator"):
+            self.indicator.setStyleSheet(f"background: {COLORS['gold']}; border-radius: 1px;")
+        for btn in self._tabs.values():
+            btn._apply_style()
+
     def update_tab_title(self, tab_id: str, new_title: str) -> None:
         if tab_id in self._tabs:
             self._tabs[tab_id].set_title(new_title)

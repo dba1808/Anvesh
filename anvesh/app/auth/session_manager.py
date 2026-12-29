@@ -8,7 +8,8 @@ from typing import Optional
 
 logger = logging.getLogger(__name__)
 
-_KEYRING_SERVICE = "ANVESH.ResearchWorkspace"
+_KEYRING_SERVICE = "DRISHTI.ResearchWorkspace"
+_LEGACY_KEYRING_SERVICE = "ANVESH.ResearchWorkspace"
 _KEYRING_ACCOUNT = "active_supabase_session"
 
 
@@ -120,7 +121,10 @@ class SessionManager:
         if not self.persistent_storage_available:
             return None
         try:
-            raw = self._get_keyring().get_password(self._service_name, self._account_name)
+            kr = self._get_keyring()
+            raw = kr.get_password(self._service_name, self._account_name)
+            if not raw and self._service_name == _KEYRING_SERVICE:
+                raw = kr.get_password(_LEGACY_KEYRING_SERVICE, self._account_name)
             if not raw:
                 return None
             sess = SessionData.from_secret_json(raw)
@@ -136,10 +140,15 @@ class SessionManager:
         if not self.persistent_storage_available:
             return
         try:
-            self._get_keyring().delete_password(self._service_name, self._account_name)
+            kr = self._get_keyring()
+            kr.delete_password(self._service_name, self._account_name)
         except Exception:
-            # Already deleted or unavailable — never leak details
             pass
+        if self._service_name == _KEYRING_SERVICE:
+            try:
+                self._get_keyring().delete_password(_LEGACY_KEYRING_SERVICE, self._account_name)
+            except Exception:
+                pass
 
     def get_access_token(self) -> Optional[str]:
         sess = self.load()

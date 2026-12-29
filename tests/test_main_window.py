@@ -8,7 +8,7 @@ from anvesh.app.ui.main_window import MainWindow
 def test_main_window_startup(test_settings):
     app = QApplication.instance() or QApplication([])
     window = MainWindow(test_settings)
-    assert "ANVESH" in window.windowTitle()
+    assert "DRISHTI" in window.windowTitle()
 
     # Verify workspace manager initialized with home tab
     assert window.workspace_manager.get_workspace("home_tab") is not None

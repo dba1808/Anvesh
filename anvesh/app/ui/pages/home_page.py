@@ -18,6 +18,7 @@ from PySide6.QtWidgets import (
 
 from anvesh.app.database.session import session_scope
 from anvesh.app.repositories.document_repository import DocumentRepository
+from anvesh.app.ui.styles.brand import APP_NAME, APP_SUBTITLE, APP_TAGLINE, get_logo_pixmap
 from anvesh.app.ui.styles.icons import get_icon
 from anvesh.app.ui.styles.theme import COLORS
 from anvesh.app.ui.workspace.workspace_tab import WorkspaceTab
@@ -273,21 +274,30 @@ class HomePage(WorkspaceTab):
         hero_layout.setSpacing(6)
         hero_layout.setAlignment(Qt.AlignCenter)
 
-        badge = QLabel("RESEARCH INTELLIGENCE WORKSPACE")
+        badge = QLabel(APP_SUBTITLE)
         badge.setStyleSheet(
             f"background: {COLORS['gold_soft']}; color: {COLORS['gold_text']}; "
             f"font-size: 7.5pt; font-weight: 700; padding: 3px 12px; "
-            f"border-radius: 4px; border: 1px solid {COLORS['gold_border']}; letter-spacing: 1.2px;"
+            f"border-radius: 4px; border: 1px solid {COLORS['gold_border']}; letter-spacing: 1.4px;"
         )
         hero_layout.addWidget(badge, 0, Qt.AlignHCenter)
 
-        header = QLabel("ANVESH")
-        header.setStyleSheet(
-            f"font-size: 26pt; font-weight: 800; color: {COLORS['navy']}; letter-spacing: 3px;"
-        )
-        hero_layout.addWidget(header, 0, Qt.AlignHCenter)
+        brand_row = QHBoxLayout()
+        brand_row.setSpacing(12)
+        brand_row.setAlignment(Qt.AlignCenter)
+        emblem = QLabel()
+        emblem.setFixedSize(44, 44)
+        emblem.setPixmap(get_logo_pixmap(44))
+        brand_row.addWidget(emblem)
 
-        subtitle = QLabel("Discover · Collect · Read · Retrieve · Analyze · Cite")
+        header = QLabel(APP_NAME)
+        header.setStyleSheet(
+            f"font-size: 26pt; font-weight: 800; color: {COLORS['navy']}; letter-spacing: 4px;"
+        )
+        brand_row.addWidget(header)
+        hero_layout.addLayout(brand_row)
+
+        subtitle = QLabel(f"{APP_TAGLINE}  ·  Discover · Collect · Read · Retrieve · Analyze · Cite")
         subtitle.setStyleSheet(f"font-size: 9.5pt; font-weight: 500; color: {COLORS['text_muted']};")
         hero_layout.addWidget(subtitle, 0, Qt.AlignHCenter)
         layout.addWidget(hero_widget, 0, Qt.AlignHCenter)

@@ -53,10 +53,10 @@ def setup_global_exception_handler(logs_dir: Path) -> None:
                 return
 
             msg = QMessageBox()
-            msg.setWindowTitle("ANVESH — Unexpected Error")
+            msg.setWindowTitle("DRISHTI — Unexpected Error")
             msg.setIcon(QMessageBox.Critical)
             msg.setText(
-                "ANVESH encountered an unexpected problem.\n\n"
+                "DRISHTI encountered an unexpected problem.\n\n"
                 "The application recorded the technical details\n"
                 "in the application log."
             )
@@ -78,6 +78,6 @@ def setup_global_exception_handler(logs_dir: Path) -> None:
                     pass
         except Exception:
             # If even the error dialog fails, just print to stderr
-            print(f"ANVESH critical error: {exc_value}", file=sys.stderr)
+            print(f"DRISHTI critical error: {exc_value}", file=sys.stderr)
 
     sys.excepthook = _exception_hook

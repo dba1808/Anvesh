@@ -42,7 +42,7 @@ class SemanticScholarClient:
     def _headers(self) -> dict[str, str]:
         headers = {
             "Accept": "application/json",
-            "User-Agent": "ANVESH-Research/0.3 (Scientific Workspace)",
+            "User-Agent": "DRISHTI-Research/0.5 (Scientific Workspace)",
         }
         if self.api_key:
             headers["x-api-key"] = self.api_key

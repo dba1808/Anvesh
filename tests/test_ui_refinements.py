@@ -176,11 +176,19 @@ def test_settings_reduced_motion_and_animation_manager(qapp, test_settings):
     orig = mgr.reduced_motion
     try:
         settings_page = SettingsPage("settings_test", "Settings", "settings", test_settings, lambda: None)
-        settings_page.reduced_motion_cb.setChecked(True)
+        # Check Retrieval section reports indexed document count
+        settings_page.navigate_to_section("retrieval")
+        retrieval_sec = settings_page._sections["retrieval"]
+        assert "Documents indexed:" in retrieval_sec.health_lbl.text()
+
+        # Check Appearance section toggles AnimationManager reduced motion cleanly
+        settings_page.navigate_to_section("appearance")
+        appearance_sec = settings_page._sections["appearance"]
+        rm_row = next(r for r in appearance_sec.rows if r.spec.key == "appearance/reduced_motion")
+        rm_row.control.setChecked(True)
         assert mgr.reduced_motion is True
-        settings_page.reduced_motion_cb.setChecked(False)
+        rm_row.control.setChecked(False)
         assert mgr.reduced_motion is False
-        assert "Documents indexed:" in settings_page.index_stats_label.text()
         settings_page.deleteLater()
     finally:
         mgr.set_reduced_motion(orig, persist=False)

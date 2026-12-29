@@ -17,7 +17,8 @@ from PySide6.QtWidgets import (
 
 from anvesh.app.auth.auth_manager import AuthManager, AuthResult
 from anvesh.app.ui.components.shared_widgets import StatusPill
-from anvesh.app.ui.styles.theme import APP_STYLESHEET, COLORS
+from anvesh.app.ui.styles.brand import APP_NAME, get_logo_pixmap
+from anvesh.app.ui.styles.theme import COLORS, build_stylesheet, get_active_theme
 
 
 class _AuthWorker(QThread):
@@ -37,7 +38,7 @@ class _AuthWorker(QThread):
 
 class AuthDialog(QDialog):
     """
-    Native ANVESH Login / Registration / Password Reset dialog.
+    Native DRISHTI Login / Registration / Password Reset dialog.
     Compact, restrained academic aesthetic matching the main desktop workspace.
     """
 
@@ -49,11 +50,12 @@ class AuthDialog(QDialog):
         self._allow_offline = allow_offline
         self._worker: Optional[_AuthWorker] = None
 
-        self.setWindowTitle("ANVESH — Account Sign In")
-        self.setMinimumWidth(420)
-        self.setMaximumWidth(480)
-        self.setStyleSheet(APP_STYLESHEET)
+        self.setWindowTitle(f"{APP_NAME} — Account Sign In")
+        self.setMinimumWidth(430)
+        self.setMaximumWidth(490)
+        self.setStyleSheet(build_stylesheet(get_active_theme()))
         self._build()
+        self.adjustSize()
 
     def _build(self) -> None:
         root = QVBoxLayout(self)
@@ -62,11 +64,11 @@ class AuthDialog(QDialog):
 
         # Header
         brand_row = QHBoxLayout()
-        mark = QLabel()
-        mark.setFixedSize(7, 22)
-        mark.setStyleSheet(f"background: {COLORS['gold']}; border-radius: 2px;")
-        brand_row.addWidget(mark)
-        brand = QLabel("ANVESH Account")
+        logo = QLabel()
+        logo.setFixedSize(30, 30)
+        logo.setPixmap(get_logo_pixmap(30))
+        brand_row.addWidget(logo)
+        brand = QLabel(f"{APP_NAME} Account")
         brand.setStyleSheet(f"font-size: 14pt; font-weight: 800; color: {COLORS['navy']};")
         brand_row.addWidget(brand)
         brand_row.addStretch()
@@ -162,7 +164,7 @@ class AuthDialog(QDialog):
         layout.setContentsMargins(18, 16, 18, 16)
         layout.setSpacing(10)
 
-        layout.addWidget(QLabel("Create a new ANVESH account", objectName="SectionTitle"))
+        layout.addWidget(QLabel(f"Create a new {APP_NAME} account", objectName="SectionTitle"))
 
         self.reg_name = QLineEdit()
         self.reg_name.setPlaceholderText("Display name (optional)")

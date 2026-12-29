@@ -1,4 +1,4 @@
-"""Phase 4 Deep Retrieval Infrastructure package for ANVESH Research Intelligence Workspace."""
+"""Phase 4 Deep Retrieval Infrastructure package for DRISHTI Research Intelligence Workspace."""
 
 from anvesh.app.services.retrieval.chunking_engine import ChunkingEngine, ResearchEntityExtractor
 from anvesh.app.services.retrieval.embedding_service import (
